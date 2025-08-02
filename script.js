@@ -27,10 +27,16 @@ class TicTacToe {
         this.playerODisplay = document.getElementById('player-o-display');
         this.gameBoard = document.querySelector('.game-board');
         this.gameControls = document.querySelector('.game-controls');
-        this.gameLayout = document.querySelector('.game-layout');
+        this.gameLayout = document.getElementById('game-layout');
         this.playerOGroup = document.getElementById('player-o-group');
         this.twoPlayerModeBtn = document.getElementById('two-player-mode');
         this.vsComputerModeBtn = document.getElementById('vs-computer-mode');
+        
+        // New elements for player panels
+        this.leftPlayerPanel = document.getElementById('left-player');
+        this.rightPlayerPanel = document.getElementById('right-player');
+        this.playerXStatus = document.getElementById('player-x-status');
+        this.playerOStatus = document.getElementById('player-o-status');
     }
 
     bindEvents() {
@@ -251,12 +257,18 @@ class TicTacToe {
 
         this.statusElement.textContent = `${this.playerNames[this.currentPlayer]} wins!`;
         this.statusElement.style.color = '#48bb78';
+        
+        // Update player status
+        this.updatePlayerStatus();
     }
 
     handleDraw() {
         this.gameActive = false;
         this.statusElement.textContent = "It's a draw!";
         this.statusElement.style.color = '#a0aec0';
+        
+        // Update player status
+        this.updatePlayerStatus();
     }
 
     getWinningCombination() {
@@ -318,12 +330,29 @@ class TicTacToe {
         this.playerODisplay.textContent = 'Player O';
         this.statusElement.textContent = 'Enter player names to start';
         this.updateScores();
+        this.updatePlayerStatus();
     }
 
     updateDisplay() {
         if (this.gameActive) {
             this.statusElement.textContent = `${this.playerNames[this.currentPlayer]}'s turn`;
             this.statusElement.style.color = '#a0aec0';
+        }
+        this.updatePlayerStatus();
+    }
+
+    updatePlayerStatus() {
+        // Update player panel highlighting
+        this.leftPlayerPanel.classList.toggle('active', this.currentPlayer === 'X' && this.gameActive);
+        this.rightPlayerPanel.classList.toggle('active', this.currentPlayer === 'O' && this.gameActive);
+
+        // Update status text
+        if (!this.gameActive) {
+            this.playerXStatus.textContent = 'Game ended';
+            this.playerOStatus.textContent = 'Game ended';
+        } else {
+            this.playerXStatus.textContent = this.currentPlayer === 'X' ? 'Your turn!' : 'Waiting...';
+            this.playerOStatus.textContent = this.currentPlayer === 'O' ? 'Your turn!' : 'Waiting...';
         }
     }
 

@@ -39,7 +39,8 @@
             <button class="start-game-btn" id="start-game-btn">Start Game</button>
         </div>
 
-        <div class="game-layout">
+        <!-- Main Game Layout -->
+        <div class="game-layout" id="game-layout">
             <!-- Left Player Panel -->
             <div class="player-panel left-player" id="left-player">
                 <div class="player-info">
@@ -47,11 +48,12 @@
                     <div class="player-details">
                         <h3 class="player-name" id="player-x-display">Player X</h3>
                         <div class="player-score">Score: <span id="score-x">0</span></div>
+                        <div class="player-status" id="player-x-status">Waiting...</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Center Game Board -->
+            <!-- Center Game Area -->
             <div class="center-game">
                 <div class="game-board">
                     <div class="cell" data-cell></div>
@@ -80,6 +82,7 @@
                     <div class="player-details">
                         <h3 class="player-name" id="player-o-display">Player O</h3>
                         <div class="player-score">Score: <span id="score-o">0</span></div>
+                        <div class="player-status" id="player-o-status">Waiting...</div>
                     </div>
                 </div>
             </div>
