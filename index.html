@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Game</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>Tic-Tac-Toe</h1>
+            <div class="status" id="status">Enter player names to start</div>
+        </div>
+
+        <!-- Player Names Form -->
+        <div class="player-names-form" id="player-names-form">
+            <h2>Game Setup</h2>
+            <div class="game-mode-selection">
+                <h3>Select Game Mode:</h3>
+                <div class="mode-buttons">
+                    <button class="mode-btn active" id="two-player-mode">Two Players</button>
+                    <button class="mode-btn" id="vs-computer-mode">vs Computer</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="player-x-name">Player X Name:</label>
+                <input type="text" id="player-x-name" placeholder="Enter Player X name" maxlength="20">
+            </div>
+            <div class="form-group" id="player-o-group">
+                <label for="player-o-name">Player O Name:</label>
+                <input type="text" id="player-o-name" placeholder="Enter Player O name" maxlength="20">
+            </div>
+            <button class="start-game-btn" id="start-game-btn">Start Game</button>
+        </div>
+
+        <div class="game-layout">
+            <!-- Left Player Panel -->
+            <div class="player-panel left-player" id="left-player">
+                <div class="player-info">
+                    <div class="player-avatar">X</div>
+                    <div class="player-details">
+                        <h3 class="player-name" id="player-x-display">Player X</h3>
+                        <div class="player-score">Score: <span id="score-x">0</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center Game Board -->
+            <div class="center-game">
+                <div class="game-board">
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                    <div class="cell" data-cell></div>
+                </div>
+
+                <div class="game-controls">
+                    <div class="button-group">
+                        <button class="restart-btn" id="restart-btn">Restart Game</button>
+                        <button class="new-players-btn" id="new-players-btn">New Players</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Player Panel -->
+            <div class="player-panel right-player" id="right-player">
+                <div class="player-info">
+                    <div class="player-avatar">O</div>
+                    <div class="player-details">
+                        <h3 class="player-name" id="player-o-display">Player O</h3>
+                        <div class="player-score">Score: <span id="score-o">0</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="game-info">
+            <div class="winning-combinations">
+                <h3>Winning Combinations:</h3>
+                <ul>
+                    <li>Rows: 3 in a row horizontally</li>
+                    <li>Columns: 3 in a row vertically</li>
+                    <li>Diagonals: 3 in a row diagonally</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
